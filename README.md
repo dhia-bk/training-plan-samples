@@ -29,13 +29,17 @@ Every event goes to `logs/run_log.jsonl`: time, profile, step, attempt, violatio
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env   # set ANTHROPIC_API_KEY or OPENAI_API_KEY (MODEL optional)
+cp .env.example .env   # set ANTHROPIC_API_KEY, OPENAI_API_KEY or OPENROUTER_API_KEY (MODEL optional)
 .venv/bin/python run.py                 # all profiles
 .venv/bin/python run.py beginner-half   # one profile
 .venv/bin/python -m pytest -q           # checker + graph tests (fake LLM, no key needed)
 ```
 
 Model settings: temperature 0.2, 120 s timeout, 1 retry, 8192 max output tokens.
+
+## Results (first real run, `~openai/gpt-luna-latest` via OpenRouter)
+
+All 3 profiles passed the 8 rules on the first try, with 0 repairs. To test the repair agent against the real model, `python -m scripts.repair_drill sub45-10k` creates a real plan, injects 3 labelled faults and runs check → repair → check. Every log line is marked `drill: true` and nothing is published. The drill's fresh plan also had a real planner error: week 8 had 6 training days instead of 5. One repair round fixed all 5 violations.
 
 ## Limitations
 
