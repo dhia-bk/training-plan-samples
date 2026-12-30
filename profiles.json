@@ -1,0 +1,33 @@
+[
+  {
+    "id": "beginner-half",
+    "name": "First half marathon",
+    "goal": "Finish a first half marathon",
+    "race_distance_km": 21.1,
+    "days_per_week": 3,
+    "current_weekly_km": 15,
+    "age": 34,
+    "notes": "Beginner, runs 3 easy runs a week today."
+  },
+  {
+    "id": "sub45-10k",
+    "name": "10 km under 45 minutes",
+    "goal": "Run 10 km in under 45:00",
+    "race_distance_km": 10.0,
+    "days_per_week": 5,
+    "current_weekly_km": 35,
+    "age": 29,
+    "target_time_min": 45,
+    "notes": "Consistent runner, current 10 km best around 47:30."
+  },
+  {
+    "id": "masters-half-comeback",
+    "name": "Half marathon at 52, after a break",
+    "goal": "Run a half marathon comfortably",
+    "race_distance_km": 21.1,
+    "days_per_week": 4,
+    "current_weekly_km": 20,
+    "age": 52,
+    "notes": "Ran about 30 km/week before taking 3 weeks off; restarting now. Needs extra recovery."
+  }
+]
