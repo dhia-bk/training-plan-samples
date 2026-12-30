@@ -1,0 +1,1 @@
+{"time": "2026-12-30T07:22:12+00:00", "event": "engineering.error_fixed", "step": "engineering", "profile": null, "error": "test_good_plan_passes failed: my fixture plan had a 7 km long run in an 18 km week (39% > 35%), so the checker was right and the fixture was wrong", "fix": "fixture changed to 6.5 km easy + 6 km long (34%)", "commit": "28d7e4f", "outcome": "fixed"}
