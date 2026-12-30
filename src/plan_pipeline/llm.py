@@ -14,7 +14,7 @@ T = TypeVar("T", bound=BaseModel)
 
 @lru_cache(maxsize=1)
 def chat_model() -> Any:
-    """Anthropic if its key is set, else OpenAI. Low temperature, timeout, one retry."""
+    """Anthropic, else OpenAI, else OpenRouter (OpenAI-compatible). Low temperature, timeout, one retry."""
     if config.ANTHROPIC_API_KEY:
         from langchain_anthropic import ChatAnthropic
 
@@ -35,7 +35,19 @@ def chat_model() -> Any:
             timeout=config.TIMEOUT_S,
             max_retries=config.LLM_RETRIES,
         )
-    raise RuntimeError("No ANTHROPIC_API_KEY or OPENAI_API_KEY in .env")
+    if config.OPENROUTER_API_KEY:
+        from langchain_openai import ChatOpenAI
+
+        return ChatOpenAI(
+            model=config.MODEL or "~openai/gpt-luna-latest",
+            base_url=config.OPENROUTER_BASE_URL,
+            api_key=config.OPENROUTER_API_KEY,
+            temperature=config.TEMPERATURE,
+            max_tokens=config.MAX_OUTPUT_TOKENS,
+            timeout=config.TIMEOUT_S,
+            max_retries=config.LLM_RETRIES,
+        )
+    raise RuntimeError("No ANTHROPIC_API_KEY, OPENAI_API_KEY or OPENROUTER_API_KEY set")
 
 
 def model_name() -> str:

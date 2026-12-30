@@ -20,6 +20,8 @@ def env_first(*names: str) -> str | None:
 
 ANTHROPIC_API_KEY = env_first("ANTHROPIC_API_KEY")
 OPENAI_API_KEY = env_first("OPENAI_API_KEY")
+OPENROUTER_API_KEY = env_first("OPENROUTER_API_KEY")
+OPENROUTER_BASE_URL = "https://openrouter.ai/api/v1"
 MODEL = env_first("MODEL")
 
 TEMPERATURE = 0.2
